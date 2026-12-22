@@ -55,6 +55,22 @@ The views talk to `src/core`, and `src/core` talks to the backend only through t
 
 See `REFACTOR-PLAN.md` for where the code structure is heading.
 
+## Supabase setup (sign-in and sync)
+
+Accounts need a Supabase project. Without one the app still works, with everything saved in the browser.
+
+1. Create a project, then run `supabase/schema.sql` once in the dashboard under **SQL Editor**. It creates the
+   `garages` table and the `images` storage bucket, and the rules that let each user reach only their own
+   data. It is safe to run again.
+2. Under **Authentication, URL Configuration**, set the **Site URL** to the address of the site and add it to the
+   **Redirect URLs** with a wildcard at the end (for example `https://your-site.example/**`), plus
+   `http://localhost:5173/**` for local development. The sign-in email link returns to the page where sign-in
+   started. An address that is not in the list is replaced by the Site URL.
+3. **Email:** Supabase's default email contains a sign-in link only. The app also lets people type a code, but
+   the code is only in the email if the *Magic Link* template contains `{{ .Token }}`. Editing the templates may
+   need a paid plan. Without it, sign-in works through the link, opened in the same browser.
+4. Put the project URL and the publishable key (**Project Settings, API**) in the two variables described below.
+
 ## Configuration
 
 Sign-in and sync use Supabase and are configured with two environment variables:
