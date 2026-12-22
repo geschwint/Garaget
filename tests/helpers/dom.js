@@ -57,6 +57,9 @@ export function removeListeners() {
 export async function bootApp({ wide = false, cloud = null, locale = 'sv', storage = {} } = {}) {
   removeListeners();
   untrack = [trackListeners(document), trackListeners(window)];
+  // The app runs local-only unless a test passes `cloud`, whatever Supabase settings the environment has.
+  vi.stubEnv('VITE_SUPABASE_URL', '');
+  vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', '');
   globalThis.confirm = () => true;
   globalThis.alert = () => {};
   vi.resetModules();
